@@ -25,3 +25,106 @@ on s {
 
 deal();
 ```
+
+## Black Maria
+```
+Black Maria
+
+define area discard(min:1, max:1, facing:"down", take:"never", place:"never");
+define area centre(min:1, max:1, facing:"up", take:"never", place:"turn"); // only take card on players turn
+
+define card trick;
+define int activePlayer;
+define int winningPlayer;
+define card topCard;
+
+define Function countScores() {
+	define int score;
+	score = 0;
+
+	if centre[0,0] == #QS {
+		score = score + 13;
+	}
+	if centre[0,0] == #AH {
+		score = score + 5;
+	}
+	if centre[0,0] == #KH {
+		score = score + 4;
+	}
+	if centre[0,0] == #QH {
+		score = score + 3;
+	}
+	if centre[0,0] == #JH {
+		score = score + 2;
+	}
+	if centre[0,0] == #10H {
+		score = score + 1;
+	}
+	if centre[0,0] == #9H {
+		score = score + 13;
+	}
+	if centre[0,0] == #8H {
+		score = score + 13;
+	}
+	if centre[0,0] == #7H {
+		score = score + 13;
+	}
+	if centre[0,0] == #6H {
+		score = score + 13;
+	}
+	if centre[0,0] == #5H {
+		score = score + 13;
+	}
+	
+	move centre[0,0] discard[0,0]
+};
+
+// whenever a card is moved anywhere else
+on move ? discard[0] {
+
+	// block movement if it's not the players turn;
+	if <#> == <.> {} else {cancel;};
+
+	if <#> == <activePlayer> {
+		trick = ##.suit;
+		topCard = ##;
+		winningPlayer = activePlayer;
+	} else {
+
+		// Check that the player does not have a card in the trick suit
+		if <#>[0,-].suit =? trick.suit {
+			cancel;
+		} else {
+			if ##.number >> topCard.number && ##.suit == trick.suit {
+				topCard = ##;
+				winningPlayer = <#>;
+			} else {};		
+		};
+
+	};
+
+	move; // execute the movement command
+
+	// this is the last card to be played
+	if discard[0].size >> 3 {
+		activePlayer = winningPlayer;
+		<.> = <activePlayer>;
+		countScores();
+		countScores();
+		countScores();
+		countScores();
+	} else {
+		// It's the next players turn
+		<.>++;
+	};
+
+};
+
+// block all other card movements
+on move ? ? {
+	cancel;
+};
+
+deal(distribute:"even");
+activePlayer = 0;
+```
