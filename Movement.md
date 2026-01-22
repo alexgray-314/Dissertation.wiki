@@ -13,11 +13,14 @@ on move ? x {
 };
 ```
 
-Players can only move a card out of their hand when it's their turn
+Players can only move a card out of their hand when it's their turn. 
+When they do so, turn passes to the next player;
 ```
 on move <#>[0] ? {
   if <#> == <.> {
+    <.>++;
+  } else {
     cancel;
-  } else {};
+  };
 };
 ```
