@@ -5,7 +5,10 @@ define area a(min:1);
 define action x(text:"Place Card");
 
 on x {
-  move </>[0] a[0];
+  if </> == <.> {
+    move </>[0] a[0];
+    <.>++;
+  } else {};
 };
 
 on s {
