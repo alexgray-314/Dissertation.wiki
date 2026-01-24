@@ -1,8 +1,25 @@
+## Syntax
+- `/` The destination of the moving card
+- `\` The source of the moving card
+- `##` The moving card
+- `cancel;` Prevent the card from being moved
+
 ## Examples
 Catch all movement requests and block them
 ```
 on move ? ? {
   cancel;
+};
+```
+
+Only allow movements from the top card of the player whose turn it is
+```
+on move {
+  if \ == <.>[0, 0] {
+
+  } else {
+    cancel;
+  }; 
 };
 ```
 
