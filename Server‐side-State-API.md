@@ -3,7 +3,7 @@ The following can be parsed to the state to request and update to the system:
 ```javascript
 {
 
-  request: "MOVE",
+  type: "MOVE",
 
   player: 1
 
@@ -29,7 +29,7 @@ The following can be parsed to the state to request and update to the system:
 ```javascript
 {
 
-  request: "ACTION",
+  type: "ACTION",
   
   id: "snap",
   
