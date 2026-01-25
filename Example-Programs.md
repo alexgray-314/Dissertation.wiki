@@ -1,32 +1,41 @@
 ## Snap
 ```
-define action s(text:"SNAP!!");
-define area a(min:1);
-define action x(text:"Place Card");
+define action snap(text:"SNAP!!");
+define area a(min:1, text:"Discard Pile");
 
-on x {
-  if <@> == <.> {
-    move <@>[0] a[0];
-    <.>++;
-  } else {};
+on move {
+  if <#> == <.> {
+    if \ == <.>[0,0] {
+      if / == a[0,0] {
+        <.>++;
+      } else {
+        cancel;
+      };
+    } else {
+      cancel;
+    }; 
+  } else {
+    cancel;
+  };
 };
 
-on s {
+on snap {
   if a[0, 0].suit == a[0, 1].suit {
     if <@> == <0> {
-      move a[0]  <1>[0,0];
-      move a[0]  <1>[0,0];
+      move a[0] <1>[0,0];
+      move a[0] <1>[0,0];
     } else {
-      move a[0]  <0>[0,0];
-      move a[0]  <0>[0,0];
+      move a[0] <0>[0,0];
+      move a[0] <0>[0,0];
     };
   } else {
-    move  a[0]  <@>[0];
+    move a[0] <@>[0];
     move a[0] <@>[0];
   };
 };
 
 deal();
+
 ```
 
 ## Black Maria
