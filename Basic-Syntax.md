@@ -1,16 +1,32 @@
 Syntax and semantics of the deal language
 
+# Cards
+- `#4S` The 4 of Spades
+- `#KD` The King of Diamonds
+- `#Joker` A Joker
+
+# Players
+- `<0>` Player 0
+- `<1>` Player 1
+- `<.>` Player whose turn it is
+- `<@>` Player who has most recently performed an action
+- `<#>` Player who has most recently moved a card
+
 # Areas
-Area: An array of decks
-Deck: An array of cards
+- Area: An array of stacks
+- Stack: An array of cards
+
+There are 2 types of area:
+- User-defined areas (e.g. `define area x();`)
+- Player-specific areas (i.e. their hand and any cards on the table in front of them)
 
 ### Indexes
-x[\<deck index\>, \<card index\>]
+`x[<stack index>, <card index>]`
 
 **Card Index**
-- _0_  top card
-- _1_  card beneath top card
-- _\-0_  bottom card
+- `0`  top card
+- `1`  card beneath top card
+- `-0`  bottom card
 
 ### Example
 ```
