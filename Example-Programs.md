@@ -46,95 +46,68 @@ deal();
 
 ## Black Maria
 ``` javascript
-Black Maria
+// Area where players put cards they want to play in tricks
+define area centre(min:1, max:1, facing:"up");
+// Area where cards go after a trick finishes
+define area discard(min:1, max:1, facing:"down");
 
-define area discard(min:1, max:1, facing:"down", take:"never", place:"never");
-define area centre(min:1, max:1, facing:"up", take:"never", place:"turn"); // only take card on players turn
-
-define card trick;
-define int activePlayer;
 define int winningPlayer;
-define card topCard;
+define card winingCard;
 
-define Function countScores() {
-	define int score;
-	score = 0;
+// Card moved from turn player's hand to centre
+on move <#>[0] centre[0,0] {
 
-	if centre[0,0] == #QS {
-		score = score + 13;
-	};
-	if centre[0,0] == #AH {
-		score = score + 5;
-	};
-	if centre[0,0] == #KH {
-		score = score + 4;
-	};
-	if centre[0,0] == #QH {
-		score = score + 3;
-	};
-	if centre[0,0] == #JH {
-		score = score + 2;
-	};
-	if centre[0,0] == #10H {
-		score = score + 1;
-	};
-	if centre[0,0] == #9H {
-		score = score + 13;
-	};
-	if centre[0,0] == #8H {
-		score = score + 13;
-	};
-	if centre[0,0] == #7H {
-		score = score + 13;
-	};
-	if centre[0,0] == #6H {
-		score = score + 13;
-	};
-	if centre[0,0] == #5H {
-		score = score + 13;
-	};
-	
-	move centre[0,0] discard[0,0];
-};
+	// block movement if it's not the players turn
+	if <#> == <.> {
 
-// whenever a card is moved anywhere else
-on move <.> discard[0] {
+        if a[0].size == 0 {
+            // This is the first card to be placed down - VALID
 
-	// block movement if it's not the players turn;
-	if <#> == <.> {} else {cancel;};
+            winningCard = ##;
+            winningPlayer = <#>.id;
+        
+        } else {
+            // The trick suit has already been established
 
-	if <#> == <activePlayer> {
-		trick = ##.suit;
-		topCard = ##;
-		winningPlayer = activePlayer;
-	} else {
+            if ##.suit != winningCard.suit {
+                // The card being moved is not in trick-suit
+                if winningCard.suit =? <#>[0, 0:52].suit {
+                    // The player has a card in-suit that they could have played - INVALID
 
-		// Check that the player does not have a card in the trick suit
-		if <#>[0,0:-0].suit =? trick.suit {
-			cancel;
-		} else {
-			if ##.rank >> topCard.rank && ##.suit == trick.suit {
-				topCard = ##;
-				winningPlayer = <#>.id;
-			} else {};		
-		};
+                    cancel;
+                };
+            };
 
-	};
+            if ##.rank >> winningCard.rank {
+                // Card is now the highest in the trick
 
-	move; // execute the movement command
+                winningCard = ##;
+                winningPlayer = <#>.id;
+            };
 
-	// this is the last card to be played
-	if discard[0].size >> 3 {
-		activePlayer = winningPlayer;
-		<.> = <activePlayer>;
-		countScores();
-		countScores();
-		countScores();
-		countScores();
-	} else {
-		// It's the next players turn
-		<.>++;
-	};
+        };
+
+        // Execute move early
+        move \ /;
+
+        if centre[0].size == 4 {
+            // this is the last card to be played
+
+            <.> = <winningPlayer>;
+            // TODO count scores
+            move centre[0,0] discard[0,0];
+            move centre[0,0] discard[0,0];
+            move centre[0,0] discard[0,0];
+            move centre[0,0] discard[0,0];
+        } else {
+            // It's the next players turn
+            
+            <.>++;
+        };
+
+    } else {
+        cancel;
+    };
 
 };
 
@@ -143,6 +116,6 @@ on move ? ? {
 	cancel;
 };
 
+winningPlayer = 0;
 deal(distribute:"even");
-activePlayer = 0;
 ```
