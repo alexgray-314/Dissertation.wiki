@@ -45,7 +45,7 @@ deal();
 ```
 
 ## Black Maria
-```
+``` javascript
 Black Maria
 
 define area discard(min:1, max:1, facing:"down", take:"never", place:"never");
@@ -62,43 +62,43 @@ define Function countScores() {
 
 	if centre[0,0] == #QS {
 		score = score + 13;
-	}
+	};
 	if centre[0,0] == #AH {
 		score = score + 5;
-	}
+	};
 	if centre[0,0] == #KH {
 		score = score + 4;
-	}
+	};
 	if centre[0,0] == #QH {
 		score = score + 3;
-	}
+	};
 	if centre[0,0] == #JH {
 		score = score + 2;
-	}
+	};
 	if centre[0,0] == #10H {
 		score = score + 1;
-	}
+	};
 	if centre[0,0] == #9H {
 		score = score + 13;
-	}
+	};
 	if centre[0,0] == #8H {
 		score = score + 13;
-	}
+	};
 	if centre[0,0] == #7H {
 		score = score + 13;
-	}
+	};
 	if centre[0,0] == #6H {
 		score = score + 13;
-	}
+	};
 	if centre[0,0] == #5H {
 		score = score + 13;
-	}
+	};
 	
-	move centre[0,0] discard[0,0]
+	move centre[0,0] discard[0,0];
 };
 
 // whenever a card is moved anywhere else
-on move ? discard[0] {
+on move <.> discard[0] {
 
 	// block movement if it's not the players turn;
 	if <#> == <.> {} else {cancel;};
@@ -110,12 +110,12 @@ on move ? discard[0] {
 	} else {
 
 		// Check that the player does not have a card in the trick suit
-		if <#>[0,-].suit =? trick.suit {
+		if <#>[0,0:-0].suit =? trick.suit {
 			cancel;
 		} else {
-			if ##.number >> topCard.number && ##.suit == trick.suit {
+			if ##.rank >> topCard.rank && ##.suit == trick.suit {
 				topCard = ##;
-				winningPlayer = <#>;
+				winningPlayer = <#>.id;
 			} else {};		
 		};
 
