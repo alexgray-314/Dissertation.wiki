@@ -39,4 +39,7 @@ A set is a collection of different positions.
 
 `x[0, 0:2]` = `x[0, 0]`, `x[0, 1]`, `x[0, 2]`
 
+> [!note]
+> All indices are inclusive
+
 
