@@ -10,7 +10,7 @@ Syntax and semantics of the deal language
 - `<1>` Player 1
 - `<.>` Player whose turn it is
 - `<@>` Player who has most recently performed an action
-- `<#>` Player who has most recently moved a card
+- `</>` Player who has most recently moved a card OR the player currently trying to move a card within a `on move {};` clause
 
 # Areas
 - Area: An array of stacks
