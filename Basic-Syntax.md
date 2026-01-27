@@ -42,4 +42,9 @@ A set is a collection of different positions.
 > [!note]
 > All indices are inclusive
 
+# Positions
+
+- `/` The position a player is trying to move the card to
+- `\` The position a player is trying to move the card from
+
 
