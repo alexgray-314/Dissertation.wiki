@@ -1,4 +1,3 @@
-Welcome to the Dissertation wiki!
 # Language Structure
 ``` mermaid
 ---
