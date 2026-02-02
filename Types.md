@@ -1,11 +1,11 @@
-### Positions
-```javascript
-{
-  type: "POSITION",
-  area: id,
-  index: {
-    stack: n,
-    position: n
-  }
-}
-```
+## Explicit Types
+- POSITION
+- CARD
+- PLAYER
+- VARIABLE
+- INT
+- STRING
+
+## Hidden Types
+- MOVE_SOURCE
+- MOVE_DESTINATION
