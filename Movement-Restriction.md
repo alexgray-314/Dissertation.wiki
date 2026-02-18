@@ -1,8 +1,46 @@
 ## Syntax
 - `/` The destination of the moving card
 - `\` The source of the moving card
-- `##` The moving card
+- `?` Wildcard - catch for any movement on this term
 - `cancel;` Prevent the card from being moved
+
+## Order Matters!!
+Case 1:
+- The movement will be allowed
+- x = 0 at the end of a move requests
+
+``` javascript
+define int x;
+x = 0;
+
+on move ? ? {
+  // Movement has been allowed and will go through. No more code will be run
+};
+
+on move ? ? {
+  x = 1;
+  cancel;
+};
+```
+
+Case 2:
+- Movement will be allowed
+- x = 1 at the end of move requests
+
+``` javascript
+define int x;
+x = 0;
+
+on move ? ? {
+  cancel;
+};
+
+on move ? ? {
+  // This code is still run
+  x = 1;
+  // Movement has been allowed
+};
+```
 
 ## Examples
 Catch all movement requests and block them
