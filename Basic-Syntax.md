@@ -12,6 +12,14 @@ Syntax and semantics of the deal language
 - `<@>` Player who has most recently performed an action
 - `</>` Player who has most recently moved a card OR the player currently trying to move a card within a `on move {};` clause
 
+# Evaluation and Types
+There are only 3 primitive types in Deal:
+- String
+- Int
+- Card
+
+At evaluation, all terms will collapse to one of these 3
+
 # Areas
 - Area: An array of stacks
 - Stack: An array of cards
