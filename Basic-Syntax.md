@@ -1,5 +1,3 @@
-Syntax and semantics of the deal language
-
 # Cards
 - `#4S` The 4 of Spades
 - `#KD` The King of Diamonds
@@ -9,8 +7,7 @@ Syntax and semantics of the deal language
 - `<0>` Player 0
 - `<1>` Player 1
 - `<.>` Player whose turn it is
-- `<@>` Player who has most recently performed an action
-- `</>` Player who has most recently moved a card OR the player currently trying to move a card within a `on move {};` clause
+- `<@>` Player who has most recently performed an action (movement, interaction, pressing a button)
 
 # Evaluation and Types
 There are only 3 primitive types in Deal:
@@ -19,6 +16,7 @@ There are only 3 primitive types in Deal:
 - Card
 
 At evaluation, all terms will collapse to one of these 3
+- Position -> Card
 
 # Areas
 - Area: An array of stacks
@@ -55,4 +53,18 @@ A set is a collection of different positions.
 - `/` The position a player is trying to move the card to
 - `\` The position a player is trying to move the card from
 
+## Logical Operators
+- `==`
+- `!=`
+- `<<`
+- `>>`
+- `<=`
+- `>=`
+- `=?`
+- `!?`
 
+### Examples
+- `#4D.rank == #4H.rank` Values are equal
+- `#AS =? centre[0:0, 0:3]` #AS is contained within the stack from indices 0-3 inclusive
+- `#QH.rank << #KS.rank` Less than
+- `#QH.rank >> #KS.rank` Greater than
