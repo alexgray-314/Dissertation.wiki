@@ -67,23 +67,6 @@ A set is a collection of different positions.
 |  | flip() | Change the orientation of the card |
 | Stack | length | The number of non-empty cards currently within a stack |
 
-# Logical Operators
-- `==`
-- `!=`
-- `<<`
-- `>>`
-- `<=`
-- `>=`
-- `=?`
-- `!?`
-
-### Examples
-- `#4D.rank == #4H.rank` Values are equal
-- `#AS =? centre[0:0, 0:3]` #AS is contained within the stack from indices 0-3 inclusive
-- `#QH.rank << #KS.rank` Less than
-- `#QH.rank >> #KS.rank` Greater than
-
-
 # Evaluation and Types
 There are only 3 primitive types in Deal:
 - String
@@ -99,14 +82,30 @@ define card winningCard;
 winningCard = #KH;
 ```
 
-## If statements
+# If statements
 ``` javascript
 if winningCard.rank == king {
   ...
 }
 ```
 
-## For loops
+### Logical Operators
+- `==`
+- `!=`
+- `<<`
+- `>>`
+- `<=`
+- `>=`
+- `=?`
+- `!?`
+
+### Examples
+- `#4D.rank == #4H.rank` Values are equal
+- `#AS =? centre[0:0, 0:3]` #AS is contained within the stack from indices 0-3 inclusive
+- `#QH.rank << #KS.rank` Less than
+- `#QH.rank >> #KS.rank` Greater than
+
+# For loops
 You can loop through an integer set or card set.
 ``` javascript
 // Int set
