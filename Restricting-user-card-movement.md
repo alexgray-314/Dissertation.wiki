@@ -1,3 +1,5 @@
+By default, a user can move a card from anywhere to anywhere. Programs restrict this by adding "movement catches" to specify which movements are allowed and which should be "cancelled".
+
 ## Pattern Matching
 When a user tries to move a card, the game will enter the first movement block it finds that matches the attempted movement of a card from some source to destination: `on move [source] [dest]` where [source]/[dest] is a _Position_ or a *Position Set*
 ### Examples:
@@ -26,7 +28,7 @@ on move x[0:0,0:] x[1:1,0:] {
 - `cancel;` Prevent the card from being moved and stop all future move catch code from being ran. If a cancel statement is never reached, movement is allowed by default.
 
 ### Example
-```
+``` javascript
 on move ? ? {
   if \.rank == ace {
     // Cancel movement if the user tries to move a card with rank ace
@@ -85,11 +87,9 @@ on move ? ? {
 Only allow movements from the top card of the player whose turn it is
 ```
 on move {
-  if \ == <.>[0, 0] {
-
-  } else {
+  if \ != <.>[0, 0] {
     cancel;
-  }; 
+  };
 };
 ```
 
