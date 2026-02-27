@@ -1,3 +1,4 @@
+# Moving Cards
 By default, a user can move a card from anywhere to anywhere. Programs restrict this by adding "movement catches" to specify which movements are allowed and which should be "cancelled".
 
 ## Pattern Matching
@@ -110,4 +111,32 @@ on move <#>[0] ? {
     cancel;
   };
 };
+```
+
+# Interacting with cards (double-clicking on them)
+You can add a listener to trigger whenever a user interacts with a specific kind of card
+``` javascript
+on interact ? {
+  // triggered by any interaction
+};
+
+on interact x[0,0] {
+  // triggered by clicking the top card in stack 0 of area x
+};
+
+on interact <@>[0:0, 0:] {
+  // Triggered by clicking any of the cards in that players hand
+}/
+```
+
+# Defining your own action
+You can add a clickable button to the UI with `define action id;`
+Where id is can be any id.
+
+Adding a listener:
+``` javascript
+on id {
+  // This code will run whenever that action is triggered
+  log <@> "pressed a button";
+}
 ```
