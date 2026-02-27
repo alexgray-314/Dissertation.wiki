@@ -1,30 +1,51 @@
 # Pre-defined dealing patterns
-`deal(jokers:"false", distribute:"all", hand_max:52);`
+`deal(...);`
 
-### Arguments
-jokers
-- "true"
-- "false"
-
-distribute
-- "all" _Distribute cards evenly, stopping when there are none left._
-- "even" _Distribute cards, so that all players end up with the same number. Discard any spares._
-
-hand_max
-- 0-52 _The max number of cards in the deck that can be dealt to each player._
-
-### Example
-Give each player 5 cards and put the rest in the centre.
-```
-define area centre();
-deal(hand_max:5);
-move deck[0, -] centre[0, 0];
-```
-The remainaing cards in the deck can be referenced like any other [stack](url)
+<table>
+  <tr>
+    <th>Parameter</th>
+    <th>Description</th>
+    <th>Argument</th>
+    <th>Behaviour</th>
+  </tr>
+  <tr>
+    <td rowspan="2">distribute</td>
+    <td rowspan="2">how should cards be split up in cases where the number of cards doesn't evenly line up with the number of players</td>
+    <td>"all" (default)</td>
+    <td>deal out all the cards until there are none left</td>
+  </tr>
+  <tr>
+    <td>"even"</td>
+    <td>deal out as many cards as possible, leaving each player with the same number of cards</td>
+  </tr>
+  <tr>
+    <td>jokers</td>
+    <td>number of jokers to be included in the deck</td>
+    <td>integer</td>
+    <td>0 is the default</td>
+  </tr>
+  <tr>
+    <td>hand_max</td>
+    <td>maximum number of cards to include in each player's hand</td>
+    <td>integer</td>
+    <td>By default, this value is unbounded</td>
+  </tr>
+</table>
 
 # Your own custom dealing pattern
-Please note, the deck will not be shuffled by default. You must run `deck..shuffle();`
+At the start of a program, the stack deck[0] (this area is hidden and never shown to the player, but behaves like any normal area) contains all 52 cards sorted in order of rank and suit. These can be moved to players hands with a normal `move _ _` command.
 
-deal() {
-... TODO
-}
+By default, the deck is not sorted. The built-in function `shuffle();` will shuffle the deck.
+
+### Example
+``` javascript
+// deck[] is not shuffled by default, you must add this
+shuffle();
+
+// Custom Dealing
+for p in <*> { // loop through all players
+    for i in 1:4 { // give each player 4 cards
+        move deck[0,0] <p>[i,0];
+    };
+};
+```
