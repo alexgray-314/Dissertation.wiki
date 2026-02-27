@@ -82,6 +82,11 @@ define card winningCard;
 winningCard = #KH;
 ```
 
+## Current Turn
+The current players turn (`<.>`) is also stored as a "special variable" that can be updated like any other variable:
+- `<.>++` Turn goes to the next player in a circle
+- `<.> = 0` Set the turn to a specific player id
+
 # If statements
 ``` javascript
 if winningCard.rank == king {
