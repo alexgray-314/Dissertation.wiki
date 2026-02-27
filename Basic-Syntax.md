@@ -31,7 +31,22 @@ Every player has a pre-defined area that refers to the cards in front of them. S
 - `<0>[0,0]` == `#3C`
 - `<0>[0,1]` == `#3H`
 
+# Doing stuff (basic commands)
+|command|description|example|
+| `move _source _dest` | move a card from source to dest | `move #KH x[0,0]`, `move x[0,0] x[1,0]` |
+| `log _arg _arg _arg ...` | display some text in the output console | `log "player" <@> "needs to pick up a card"` |
+| `show _card _player`| privately display a card to a single player | `show #KD <@>`, `show x[1,0] <0>`
 
+# If statements
+
+# For loops
+
+# Functions
+``` javascript
+define function f(card activeCard) {
+  move activeCard x[0,0];
+};
+```
 
 # Sets
 A set is a collection of different positions.
@@ -80,4 +95,4 @@ There are only 3 primitive types in Deal:
 - Card
 
 At evaluation, all terms will collapse to one of these 3
-- e.g. Position -> Card
+- e.g. `centre[0,0]` -> Card
