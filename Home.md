@@ -6,7 +6,7 @@
 # Players
 - `<0>` Player 0
 - `<1>` Player 1
-- `<.>` Player whose turn it is
+- `<.>` Player whose [turn](https://github.com/alexgray-314/Dissertation/wiki/Home#Current_Turn) it is
 - `<@>` Player who has most recently performed an action (movement, interaction, pressing a button)
 
 # Layout
