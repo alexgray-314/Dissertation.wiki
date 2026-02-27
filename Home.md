@@ -20,7 +20,7 @@ You can create a new area like so: `define area _id;`
 Individual cards are referenced by their *area id*, *stack index* and *position index*, with 0 being the top position on a stack. For example:
 | Area | Stack | Card Position | Code |
 | - | - | - | - |
-| centre | 2 | top card (0) | `centre[2,0]`
+| x | 2 | top card (0) | `x[2,0]`
 
 Every player has a pre-defined area that refers to the cards in front of them. Stack `0` in these __"player area"__ is reserved for their hand. I.e. `<5>[0,0]` is the top card in player 5's hand
 
@@ -40,10 +40,6 @@ Every player has a pre-defined area that refers to the cards in front of them. S
 | `log _arg _arg _arg ...` | display some text in the output console | `log "player" <@> "needs to pick up a card"` |
 | `show _card _player`| privately display a card to a single player | `show #KD <@>`, `show x[1,0] <0>`
 
-# If statements
-
-# For loops
-
 # Functions
 ``` javascript
 define function f(card activeCard) {
@@ -60,11 +56,6 @@ A set is a collection of different positions.
 
 > [!note]
 > All indices are inclusive
-
-# Positions
-
-- `/` The position a player is trying to move the card to
-- `\` The position a player is trying to move the card from
 
 # Properties and methods
 | Type | Property | Description |
@@ -101,3 +92,33 @@ There are only 3 primitive types in Deal:
 
 At evaluation, all terms will collapse to one of these 3
 - e.g. `centre[0,0]` -> Card
+
+# Variables
+``` javascript
+define card winningCard;
+winningCard = #KH;
+```
+
+## If statements
+``` javascript
+if winningCard.rank == king {
+  ...
+}
+```
+
+## For loops
+You can loop through an integer set or card set.
+``` javascript
+// Int set
+for i in 0:5 {
+  log "index" i;
+}
+
+// Card set
+for c in x[0:1,0:] {
+  if c.rank >> 10 {
+    log "Picture card!!"
+  }
+}
+```
+Note: A loop on a card set will terminate, after the loop reaches an empty card.
