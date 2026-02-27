@@ -7,7 +7,7 @@
 - `<0>` Player 0
 - `<1>` Player 1
 - `<.>` Player whose [turn](https://github.com/alexgray-314/Dissertation/wiki#current-turn) it is
-- `<@>` Player who has most recently performed an action (movement, interaction, pressing a button)
+- `<@>` Player who has most recently performed an action ([movement](https://github.com/alexgray-314/Dissertation/wiki/Adding-Rules#moving-cards), interaction, pressing a button)
 
 # Layout
 | Terminology| |
