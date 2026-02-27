@@ -44,6 +44,16 @@ A set is a collection of different positions.
 - `/` The position a player is trying to move the card to
 - `\` The position a player is trying to move the card from
 
+# Properties and methods
+| Type | Property | Description |
+| - | - | - |
+| Card | rank | e.g. 2-10, jack-ace |
+|  | suit | e.g. hearts, clubs, etc |
+|  | up() | Put the card face-up |
+|  | down() | Put the card face-down |
+|  | flip() | Change the orientation of the card |
+| Stack | length | The number of non-empty cards currently within a stack |
+
 # Logical Operators
 - `==`
 - `!=`
