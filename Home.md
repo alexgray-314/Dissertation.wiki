@@ -15,6 +15,8 @@
 | Area | An array of stacks |
 | Stack | An array of cards |
 
+You can create a new area like so: `define area _id;`
+
 Individual cards are referenced by their *area id*, *stack index* and *position index*, with 0 being the top position on a stack. For example:
 | Area | Stack | Card Position | Code |
 | - | - | - | - |
@@ -47,6 +49,8 @@ Every player has a pre-defined area that refers to the cards in front of them. S
 define function f(card activeCard) {
   move activeCard x[0,0];
 };
+...
+f(#KH);
 ```
 
 # Sets
