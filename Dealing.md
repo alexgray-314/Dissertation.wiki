@@ -1,5 +1,5 @@
 # Pre-defined dealing patterns
-`deal(...);`
+Use built-in function `deal(...);` to deal cards to players hands (i.e. <0>[0], <1>[0], etc).
 
 <table>
   <tr>
@@ -19,18 +19,19 @@
     <td>deal out as many cards as possible, leaving each player with the same number of cards</td>
   </tr>
   <tr>
-    <td>jokers</td>
-    <td>number of jokers to be included in the deck</td>
-    <td>integer</td>
-    <td>0 is the default</td>
-  </tr>
-  <tr>
     <td>hand_max</td>
     <td>maximum number of cards to include in each player's hand</td>
     <td>integer</td>
     <td>By default, this value is unbounded</td>
   </tr>
 </table>
+
+### Examples
+``` javascript
+deal(); // use all default parameters
+deal("even"); // use default for hand_max
+deal("all", 7);
+```
 
 # Your own custom dealing pattern
 At the start of a program, the stack deck[0] (this area is hidden and never shown to the player, but behaves like any normal area) contains all 52 cards sorted in order of rank and suit. These can be moved to players hands with a normal `move _ _` command.
