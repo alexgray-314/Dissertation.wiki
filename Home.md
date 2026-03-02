@@ -101,8 +101,8 @@ if winningCard.rank == king {
 - `>>`
 - `<=`
 - `>=`
-- `=?`
-- `!?`
+- `=?` *set*
+- `!?` *set*
 
 ### Examples
 - `#4D.rank == #4H.rank` Values are equal
