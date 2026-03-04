@@ -50,3 +50,13 @@ for p in <*> { // loop through all players
     };
 };
 ```
+
+## Jokers
+If you want to add jokers to the deck before dealing, you can do so like this at the start of your program:
+``` javascript
+for i in 1:3 {
+  // Add 4 jokers to the deck
+  move #joker deck[0,0];
+}
+shuffle();
+```
