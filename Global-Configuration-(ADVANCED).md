@@ -1,4 +1,4 @@
-## Global Config
+## State Config
 |Attribute|Description|Values|
 | - | - | - |
 | `title` | Title to be displayed in the browser | _String_ (e.g. `"Uno"`) |
