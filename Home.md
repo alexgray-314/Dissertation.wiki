@@ -96,12 +96,12 @@ if winningCard.rank == king {
 ### Logical Operators
 - `==`
 - `!=`
-- `<<`
-- `>>`
+- `<`
+- `>`
 - `<=`
 - `>=`
-- `=?` *set*
-- `!?` *set*
+- `=?` contained within *set*
+- `!?` not contained within *set*
 
 ### Examples
 - `#4D.rank == #4H.rank` Values are equal
