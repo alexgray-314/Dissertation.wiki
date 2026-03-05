@@ -59,4 +59,5 @@ for i in 1:3 {
   move #joker deck[0,0];
 }
 shuffle();
+deal(); // will deal from the deck that now contains 4 jokers
 ```
