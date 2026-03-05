@@ -1,4 +1,9 @@
 Your task is to create the game Uno
+## Setup
+At the start, each player is dealt 7 cards
+1 Card is placed face up in the **draw** pile
+The rest of the deck is placed face down in the **discard** pile
+
 ## Basic Rules
 Players take it in turns to:
 - Play a card onto the **discard** pile if they can
