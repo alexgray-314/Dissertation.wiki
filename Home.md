@@ -64,7 +64,6 @@ A set is a collection of different positions.
 |  | suit | e.g. hearts, clubs, etc |
 |  | up() | Put the card face-up |
 |  | down() | Put the card face-down |
-|  | flip() | Change the orientation of the card |
 | Stack | length | The number of non-empty cards currently within a stack |
 
 # Evaluation and Types
