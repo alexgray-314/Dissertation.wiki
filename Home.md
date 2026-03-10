@@ -51,6 +51,8 @@ f(#KH);
 
 # Sets
 A set is a collection of different positions.
+Use a colon to refer to the range of positions you would like to include.
+You must provide a range for both the stack index and the position index.
 
 `x[0:0, 0:2]` == `x[0, 0]`, `x[0, 1]`, `x[0, 2]`
 
