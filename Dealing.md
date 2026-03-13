@@ -36,7 +36,7 @@ deal("all", 7);
 # Your own custom dealing pattern
 At the start of a program, the stack deck[0] (this area is hidden and never shown to the player, but behaves like any normal area) contains all 52 cards sorted in order of rank and suit. These can be moved to players hands with a normal `move _ _` command.
 
-By default, the deck is not sorted. The built-in function `shuffle();` will shuffle the deck.
+By default, the deck is not shuffled. The built-in function `shuffle();` will shuffle the deck.
 
 ### Example
 ``` javascript
