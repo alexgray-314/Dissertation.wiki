@@ -8,30 +8,33 @@ When a user tries to move a card, the game will enter the first movement block i
 on move ? ? {
   // Any movement. Will always "catch" the movement request
 }
-
+```
+```
 on move ? x[0,0] {
   // Movement from anywhere to area x, stack 0, top card
 }
-
+```
+```
 on move <.>[0:0,0:] ? {
   // Movement from any card in the turn player's hand (player area, stack 0, all cards) to anywhere
 }
-
+```
+```
 on move x[0:0,0:] x[1:1,0:] {
   // Movement from stack 0 to stack 1 in area x
 }
 ```
 
 ## Syntax
-- `/` The destination of the moving card
-- `\` The source of the moving card
-- `</>` The player who is trying to move a card
+- `dest` The destination of the moving card
+- `source` The source of the moving card
+- `<@>` The player who is trying to move a card
 - `cancel;` Prevent the card from being moved and stop all future move catch code from being ran. If a cancel statement is never reached, movement is allowed by default.
 
 ### Example
 ``` javascript
 on move ? ? {
-  if \.rank == ace {
+  if source.rank == ace {
     // Cancel movement if the user tries to move a card with rank ace
     cancel;
   };
